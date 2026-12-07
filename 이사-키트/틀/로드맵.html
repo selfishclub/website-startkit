@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>로드맵</title>
+<!--
+  로드맵 페이지 — 셀피쉬클럽 퀵스타트 키트
+
+  · 이 파일 하나로 열린다. 인터넷에 올리지 않아도 되고, 파일을 두 번 누르면 브라우저에서 보인다.
+  · 바깥에서 불러오는 것이 없다(글꼴 · 그림 · 스크립트 모두 이 파일 안에 있다).
+  · 보기 전용이다. 내용을 고치려면 AI 에게 말한다.
+
+  AI 에게:
+  · 내용의 기준은 ROADMAP.md 다. ROADMAP.md 를 고칠 때마다 아래 <script id="roadmap-data"> 안의 값을 같은 내용으로 다시 쓴다.
+  · 그 밖의 부분(모양 · 동작)은 고치지 않는다.
+  · 값은 JSON 이다. 글 안에 「</」 가 들어가면 「<\/」 로 적는다.
+  · 손님의 이름 · 연락처, 비밀 키는 넣지 않는다.
+-->
+<script id="roadmap-data" type="application/json">
+{
+  "site": "사이트 이름",
+  "kit": "이사",
+  "updated": "2026-01-01",
+  "target": "미정",
+  "latest": "2026-01-01-a",
+  "payNow": "예전 사이트의 신청 페이지",
+  "sections": [
+    {
+      "title": "1. 새 사이트 첫 화면",
+      "why": "예전 사이트는 그대로 두고, 옆에 새 사이트를 만듭니다",
+      "pay": "예전 사이트에서 그대로",
+      "state": "하는 중",
+      "guide": "이사-키트/2-이전-로드맵.md 의 「하위 도메인」",
+      "todos": [
+        { "date": "01/01", "text": "새 사이트 세팅하고 인터넷에 올리기", "who": "ai", "done": true, "batch": "2026-01-01-a", "undo": "새 사이트만 지우면 됩니다. 예전 사이트에는 영향이 없습니다" },
+        { "date": "01/02", "text": "도메인을 산 곳에서 하위 도메인(new.) 연결", "who": "me", "done": false, "undo": "추가한 설정 한 줄을 지웁니다" },
+        { "date": "01/02", "text": "테스트 — new. 주소에서 새 사이트가 열리나", "who": "ai", "done": false }
+      ]
+    }
+  ],
+  "later": [
+    { "text": "스크롤 히트맵", "why": "다 옮긴 뒤에 붙입니다" }
+  ],
+  "waiting": [
+    { "what": "카카오 로그인 등록", "since": "01/02", "state": "신청함" }
+  ],
+  "services": [
+    { "name": "서비스 이름", "use": "무엇에 쓰나", "plan": "무료", "from": "지금", "checked": "2026-01-01" }
+  ],
+  "tools": [
+    { "name": "설문 툴", "now": "후기 설문 받기", "instead": "사이트 안의 설문", "when": "새 설문으로 두 번 받아 보고 문제가 없으면", "renew": "매월 15일", "state": "쓰는 중" }
+  ],
+  "rollout": [
+    { "date": "01/10", "what": "새 신청 페이지", "who": "나만", "rule": "예전 화면과 비교, 최소 30건", "close": "설정을 0% 로", "result": "" }
+  ],
+  "decided": [
+    { "date": "01/01", "text": "신청 페이지부터 옮긴다", "why": "손으로 하는 일이 가장 많은 곳이라서" }
+  ]
+}
+</script>
+<style>
+  :root{
+    --bg:#fafaf7; --card:#ffffff; --ink:#111111; --sub:#5f5f58; --line:#e3e3dc;
+    --accent:#e9ed12; --done:#9a9a92; --me:#0b57d0; --warn:#b4520a; --new:#fffbd1;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+    font-size:16px;line-height:1.6}
+  .wrap{max-width:860px;margin:0 auto;padding:32px 20px 80px}
+  header{border-bottom:3px solid var(--ink);padding-bottom:20px;margin-bottom:24px}
+  .kit{display:inline-block;background:var(--ink);color:#fff;font-size:12px;font-weight:700;padding:3px 9px;letter-spacing:.04em}
+  h1{font-size:30px;line-height:1.25;margin:12px 0 8px;letter-spacing:-.02em}
+  .meta{color:var(--sub);font-size:14px;display:flex;flex-wrap:wrap;gap:4px 18px}
+  h2{font-size:19px;margin:36px 0 12px;letter-spacing:-.01em}
+  .bar{height:14px;background:#ecece5;border:1px solid var(--line);position:relative;margin-top:16px}
+  .bar > i{position:absolute;inset:0 auto 0 0;background:var(--accent);border-right:2px solid var(--ink)}
+  .barlabel{font-size:14px;color:var(--sub);margin-top:6px}
+  .barlabel b{color:var(--ink);font-size:16px}
+  .pay{background:var(--ink);color:#fff;padding:12px 16px;margin:20px 0 0;font-size:15px}
+  .pay b{color:var(--accent);margin-right:8px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+  @media (max-width:640px){.two{grid-template-columns:1fr}}
+  .box{background:var(--card);border:1px solid var(--line);padding:16px 18px}
+  .box h3{margin:0 0 8px;font-size:15px}
+  .box ul{margin:0;padding:0;list-style:none}
+  .box li{padding:5px 0;font-size:15px;border-top:1px dashed var(--line)}
+  .box li:first-child{border-top:0}
+  .box.new{background:var(--new);border-color:#e6dc7a}
+  .empty{color:var(--sub);font-size:14px}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 4px}
+  .filters button{font:inherit;font-size:14px;padding:7px 14px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+  .filters button[aria-pressed="true"]{background:var(--ink);color:#fff}
+  section.sec{background:var(--card);border:1px solid var(--line);margin-top:14px}
+  .sechead{padding:14px 18px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;cursor:pointer;user-select:none}
+  .sechead h3{margin:0;font-size:17px;flex:1 1 auto}
+  .badge{font-size:12px;font-weight:700;padding:2px 8px;border:1px solid var(--ink);white-space:nowrap}
+  .badge.doing{background:var(--accent)}
+  .badge.end{background:var(--ink);color:#fff}
+  .count{font-size:13px;color:var(--sub);white-space:nowrap}
+  .secbody{padding:0 18px 14px}
+  .why{color:var(--sub);font-size:14px;margin:0 0 4px}
+  .guide{color:var(--sub);font-size:12.5px;margin:0 0 10px}
+  .secpay{font-size:13.5px;margin:0 0 8px}
+  .secpay b{background:var(--accent);padding:0 4px}
+  ul.todos{list-style:none;margin:0;padding:0}
+  ul.todos li{display:grid;grid-template-columns:22px 52px 1fr;gap:8px;padding:8px 0;border-top:1px solid var(--line);align-items:start;font-size:15.5px}
+  .chk{width:18px;height:18px;border:2px solid var(--ink);margin-top:3px;display:grid;place-items:center;font-size:13px;line-height:1;font-weight:700}
+  li.done .chk{background:var(--done);border-color:var(--done);color:#fff}
+  li.done .txt{color:var(--done);text-decoration:line-through}
+  li.fresh{background:var(--new);margin:0 -18px;padding-left:18px;padding-right:18px}
+  li.fresh .txt{color:var(--ink);text-decoration:none;font-weight:600}
+  .date{color:var(--sub);font-size:13.5px;padding-top:2px;font-variant-numeric:tabular-nums}
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:var(--me);padding:1px 6px;margin-right:6px;vertical-align:1px}
+  .undo{display:block;color:var(--sub);font-size:13px;margin-top:2px}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:14.5px}
+  th,td{text-align:left;padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
+  th{background:#f1f1ea;border-top:0;font-size:13px;white-space:nowrap}
+  .scroll{overflow-x:auto}
+  .note{margin-top:40px;padding:14px 16px;border:1px dashed var(--sub);color:var(--sub);font-size:14px}
+  .note b{color:var(--ink)}
+  footer{margin-top:28px;color:var(--sub);font-size:12.5px}
+  [hidden]{display:none !important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="kit" id="kit"></span>
+    <h1 id="title"></h1>
+    <div class="meta">
+      <span id="updated"></span>
+      <span id="target"></span>
+    </div>
+    <div class="bar" role="img" aria-label="진행률"><i id="barfill"></i></div>
+    <div class="barlabel" id="barlabel"></div>
+    <div class="pay" id="pay" hidden></div>
+  </header>
+
+  <div class="two">
+    <div class="box new">
+      <h3>방금 한 일</h3>
+      <ul id="fresh"></ul>
+    </div>
+    <div class="box">
+      <h3>다음에 할 일</h3>
+      <ul id="next"></ul>
+    </div>
+  </div>
+
+  <div class="filters" role="group" aria-label="할 일 고르기">
+    <button type="button" data-f="all" aria-pressed="true">전체</button>
+    <button type="button" data-f="left" aria-pressed="false">남은 일</button>
+    <button type="button" data-f="me" aria-pressed="false">내가 직접 할 일</button>
+  </div>
+  <div id="sections"></div>
+
+  <div id="x-waiting" hidden><h2>승인 기다리는 중</h2><div class="scroll"><table id="t-waiting"></table></div></div>
+  <div id="x-later" hidden><h2>나중에 더할 것</h2><div class="scroll"><table id="t-later"></table></div></div>
+  <div id="x-rollout" hidden><h2>조금씩 공개하기</h2><div class="scroll"><table id="t-rollout"></table></div></div>
+  <div id="x-tools" hidden><h2>쓰던 툴 정리</h2><div class="scroll"><table id="t-tools"></table></div></div>
+  <div id="x-services" hidden><h2>가입할 서비스와 돈</h2><div class="scroll"><table id="t-services"></table></div></div>
+  <div id="x-decided" hidden><h2>내가 정한 것</h2><div class="scroll"><table id="t-decided"></table></div></div>
+
+  <div class="note">
+    <b>이 페이지는 보기 전용이에요.</b> 할 일을 끝냈거나 바꾸고 싶으면 AI 에게 말해 주세요.
+    매일 「로드맵 기준으로 오늘 할 일 알려 줘」로 시작하고 「마무리하자」로 끝내면 이 페이지도 같이 고쳐져요.
+    고친 뒤에는 이 창을 새로 고침하면 보여요.
+  </div>
+  <footer>셀피쉬클럽 퀵스타트 키트</footer>
+</div>
+
+<script>
+(function () {
+  var D;
+  try { D = JSON.parse(document.getElementById('roadmap-data').textContent); }
+  catch (e) {
+    document.getElementById('title').textContent = '로드맵 내용을 읽지 못했어요';
+    document.getElementById('updated').textContent = 'AI 에게 「로드맵 페이지가 안 열려」라고 말해 주세요.';
+    return;
+  }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = String(text);
+    return n;
+  }
+  function arr(v) { return Array.isArray(v) ? v : []; }
+
+  var isMove = D.kit === '이사';
+  document.title = (D.site || '사이트') + ' 로드맵';
+  document.getElementById('kit').textContent = (D.kit || '구축') + ' 키트';
+  document.getElementById('title').textContent = (D.site || '사이트') + (isMove ? ' 이사 로드맵' : ' 로드맵');
+  document.getElementById('updated').textContent = '마지막으로 고친 날 ' + (D.updated || '-');
+  document.getElementById('target').textContent = (isMove ? '이사 끝낼 목표일 ' : '오픈 목표일 ') + (D.target || '미정');
+  if (D.payNow) {
+    var pay = document.getElementById('pay');
+    pay.hidden = false;
+    pay.appendChild(el('b', '', '지금 결제는'));
+    pay.appendChild(document.createTextNode(D.payNow));
+  }
+
+  var secs = arr(D.sections), total = 0, done = 0, fresh = [], next = [];
+  secs.forEach(function (s) {
+    arr(s.todos).forEach(function (t) {
+      total++;
+      if (t.done) { done++; if (D.latest && t.batch === D.latest) fresh.push(t); }
+      else if (next.length < 3) next.push(t);
+    });
+  });
+  var pct = total ? Math.round(done / total * 100) : 0;
+  document.getElementById('barfill').style.width = pct + '%';
+  var bl = document.getElementById('barlabel');
+  bl.appendChild(el('b', '', pct + '%'));
+  bl.appendChild(document.createTextNode(' · 할 일 ' + total + '개 중 ' + done + '개 끝'));
+
+  function fillList(id, items, emptyText) {
+    var ul = document.getElementById(id);
+    if (!items.length) { ul.appendChild(el('li', 'empty', emptyText)); return; }
+    items.forEach(function (t) {
+      var li = el('li');
+      if (t.who === 'me') li.appendChild(el('span', 'tag', '내가 직접'));
+      li.appendChild(document.createTextNode((t.date ? t.date + ' ' : '') + (t.text || '')));
+      ul.appendChild(li);
+    });
+  }
+  fillList('fresh', fresh, '아직 없어요. 할 일을 끝내면 여기에 보여요.');
+  fillList('next', next, '남은 할 일이 없어요.');
+
+  var box = document.getElementById('sections');
+  secs.forEach(function (s, i) {
+    var todos = arr(s.todos);
+    var d = todos.filter(function (t) { return t.done; }).length;
+    var sec = el('section', 'sec');
+    var head = el('div', 'sechead');
+    head.setAttribute('role', 'button');
+    head.setAttribute('tabindex', '0');
+    head.appendChild(el('h3', '', s.title || ('단계 ' + (i + 1))));
+    var st = s.state || (todos.length && d === todos.length ? '끝' : (d ? '하는 중' : '아직'));
+    head.appendChild(el('span', 'badge' + (st === '끝' ? ' end' : (st === '하는 중' ? ' doing' : '')), st));
+    head.appendChild(el('span', 'count', d + ' / ' + todos.length));
+    var body = el('div', 'secbody');
+    if (s.why) body.appendChild(el('p', 'why', s.why));
+    if (s.pay) { var sp = el('p', 'secpay'); sp.appendChild(el('b', '', '이 단계 동안 결제')); sp.appendChild(document.createTextNode(' ' + s.pay)); body.appendChild(sp); }
+    // s.guide(읽을 안내)는 AI 가 다시 읽을 곳이라 화면에는 보이지 않는다
+    var ul = el('ul', 'todos');
+    todos.forEach(function (t) {
+      var li = el('li', (t.done ? 'done' : '') + (t.done && D.latest && t.batch === D.latest ? ' fresh' : ''));
+      li.dataset.done = t.done ? '1' : '0';
+      li.dataset.who = t.who === 'me' ? 'me' : 'ai';
+      li.appendChild(el('span', 'chk', t.done ? '✓' : ''));
+      li.appendChild(el('span', 'date', t.date || ''));
+      var txt = el('span', 'txt');
+      if (t.who === 'me') txt.appendChild(el('span', 'tag', '내가 직접'));
+      txt.appendChild(document.createTextNode(t.text || ''));
+      if (t.undo) txt.appendChild(el('span', 'undo', '되돌리기: ' + t.undo));
+      li.appendChild(txt);
+      ul.appendChild(li);
+    });
+    body.appendChild(ul);
+    if (st === '끝') body.hidden = true;
+    function toggle() { body.hidden = !body.hidden; }
+    head.addEventListener('click', toggle);
+    head.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+    sec.appendChild(head); sec.appendChild(body);
+    box.appendChild(sec);
+  });
+
+  var buttons = document.querySelectorAll('.filters button');
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      buttons.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      var f = b.dataset.f;
+      document.querySelectorAll('ul.todos li').forEach(function (li) {
+        var show = f === 'all' || (f === 'left' && li.dataset.done === '0') || (f === 'me' && li.dataset.who === 'me' && li.dataset.done === '0');
+        li.hidden = !show;
+      });
+      if (f !== 'all') document.querySelectorAll('.secbody').forEach(function (x) { x.hidden = false; });
+    });
+  });
+
+  function table(key, cols) {
+    var rows = arr(D[key]);
+    if (!rows.length) return;
+    document.getElementById('x-' + key).hidden = false;
+    var t = document.getElementById('t-' + key);
+    var tr = el('tr');
+    cols.forEach(function (c) { tr.appendChild(el('th', '', c[1])); });
+    t.appendChild(tr);
+    rows.forEach(function (r) {
+      var row = el('tr');
+      cols.forEach(function (c) { row.appendChild(el('td', '', r[c[0]] == null ? '' : r[c[0]])); });
+      t.appendChild(row);
+    });
+  }
+  table('waiting', [['what', '무엇'], ['since', '신청한 날'], ['state', '상태']]);
+  table('later', [['text', '기능'], ['why', '왜 뒤로 미뤘나']]);
+  table('rollout', [['date', '날짜'], ['what', '무엇을'], ['who', '누구에게'], ['rule', '넓히는 조건'], ['close', '바로 닫는 방법'], ['result', '결과']]);
+  table('tools', [['name', '툴'], ['now', '지금 하는 일'], ['instead', '대신할 기능'], ['when', '끊는 조건'], ['renew', '갱신일'], ['state', '상태']]);
+  table('services', [['name', '서비스'], ['use', '무엇에 쓰나'], ['plan', '요금제 · 한 달 돈'], ['from', '언제부터'], ['checked', '확인한 날']]);
+  table('decided', [['date', '날짜'], ['text', '정한 것'], ['why', '왜']]);
+})();
+</script>
+</body>
+</html>
